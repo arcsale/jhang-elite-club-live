@@ -1,0 +1,33 @@
+# Jhang Elite Club — Apache configuration
+# Public website root (public_html).
+
+# Default page
+DirectoryIndex index.php index.html
+
+# Force HTTPS (honours the proxy header Railway sets, so the
+# redirect does not loop behind Railway's TLS termination).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block direct web access to internal folders
+RedirectMatch 403 ^/(includes|vendor)(/|$)
+
+# Protect the config file even if the redirect above is bypassed
+<FilesMatch "^(config\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Never execute PHP from upload folders (uploads/.htaccess denies it
+# there; <Directory> blocks are not allowed inside .htaccess files)
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Do not list directory contents
+Options -Indexes
