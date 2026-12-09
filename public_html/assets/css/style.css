@@ -523,3 +523,42 @@ body.drawer-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .hero-slide, .btn, .plan-card, .vendor-card, .form-card, .stat-card, .jec-flip-card, .jec-drawer, .jec-drawer-backdrop { transition: none !important; }
 }
+
+/* ============ Phone widths (max-width: 576px) ============ */
+/* Header: the logo's gold ring sat on the "J" of "Jhang" (the brand had
+   no real gap from the logo) and, at 320px, the bar wrapped to two rows
+   and covered page headings. A smaller logo, a real gap, smaller brand
+   text and a 48px menu button keep it on one row. */
+@media (max-width: 576px) {
+    .jec-navbar .navbar-brand { gap: .5rem; }
+    .logo-circle { width: 40px; height: 40px; }
+    .brand-text { font-size: 1.15rem; }
+    .jec-navbar .navbar-toggler { min-width: 48px; min-height: 48px; padding: .5rem .75rem; }
+    .jec-main { padding-top: 68px; }
+
+    /* Intro paragraphs get side breathing room instead of touching the edges. */
+    p.text-center.text-muted { padding-left: .5rem; padding-right: .5rem; }
+
+    /* Tap targets: 44px or more on phones. */
+    .btn { min-height: 44px; }
+    .btn-sm { min-height: 44px; padding: .5rem .9rem; }
+    .form-control, .form-select { min-height: 44px; }
+    .hero-arrow { width: 48px; height: 48px; }
+    .hero-dots button { width: 44px; height: 44px; background: transparent; }
+    .hero-dots button::after { content: ''; display: block; width: 10px; height: 10px; margin: 17px auto 0; border-radius: 50%; background: rgba(255,255,255,.5); transition: background .25s ease, transform .25s ease; }
+    .hero-dots button:hover { transform: none; }
+    .hero-dots button:hover::after { transform: scale(1.2); background: rgba(255,255,255,.85); }
+    .hero-dots button.active { background: transparent; }
+    .hero-dots button.active::after { background: var(--jec-gold); }
+    .footer-links a, .footer-contact a { display: inline-block; padding: .85rem 0; }
+    .footer-social a { display: inline-block; min-width: 44px; min-height: 44px; padding: .5rem; text-align: center; }
+
+    /* Grid columns must be allowed to shrink, so a long word or a wide
+       child can never force a vendor card wider than the phone. */
+    .row > [class*="col-"] { min-width: 0; }
+    .vendor-card { min-width: 0; }
+    .vendor-card h2, .vendor-card h3, .vendor-card p, .vendor-card .small { overflow-wrap: break-word; }
+
+    /* Safety net: nothing may cause a sideways scroll on a phone. */
+    html, body { overflow-x: clip; }
+}
