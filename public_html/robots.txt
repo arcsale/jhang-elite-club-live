@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /uploads/
+Disallow: /includes/
+Disallow: /vendor/
+
+Sitemap: https://jhangeliteclub.com/sitemap.xml

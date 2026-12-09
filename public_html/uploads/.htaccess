@@ -1,0 +1,9 @@
+# Jhang Elite Club — Uploads folder protection.
+# Uploaded files must never be executed as code.
+
+php_admin_flag engine off
+Options -ExecCGI
+
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py)$">
+    Require all denied
+</FilesMatch>
