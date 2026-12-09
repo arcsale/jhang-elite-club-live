@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($testTo === '' || filter_var($testTo, FILTER_VALIDATE_EMAIL) === false) {
             $errors[] = 'Enter an admin notification email first, so the test email has somewhere to go.';
-        } elseif ($smtpTest['smtp_port'] !== '' && (!ctype_digit($smtpTest['smtp_port']) || (int) $smtpTest['smtp_port'] < 1 || (int) $smtpTest['smtp_port'] > 65535)) {
+        } elseif ($smtpTest['smtp_port'] !== '' && (preg_match('/^[0-9]+$/', $smtpTest['smtp_port']) !== 1 || (int) $smtpTest['smtp_port'] < 1 || (int) $smtpTest['smtp_port'] > 65535)) {
             $errors[] = 'SMTP port must be a number between 1 and 65535.';
         } elseif (!in_array(strtolower($smtpTest['smtp_encryption']), ['tls', 'ssl', 'none'], true)) {
             $errors[] = 'SMTP encryption must be tls, ssl or none.';
@@ -128,12 +128,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $smtpPassPosted = trim($_POST['smtp_pass'] ?? '');
 
     foreach (['fee_3months', 'fee_6months', 'fee_12months', 'physical_card_fee', 'admission_fee'] as $feeKey) {
-        if (!ctype_digit($values[$feeKey]) || (int) $values[$feeKey] < 0) {
+        if (preg_match('/^[0-9]+$/', $values[$feeKey]) !== 1 || (int) $values[$feeKey] < 0) {
             $errors[] = ucfirst(str_replace('_', ' ', $feeKey)) . ' must be a whole number of rupees (0 or more).';
         }
     }
 
-    if (!ctype_digit($values['grace_period_days']) || (int) $values['grace_period_days'] < 0 || (int) $values['grace_period_days'] > 90) {
+    if (preg_match('/^[0-9]+$/', $values['grace_period_days']) !== 1 || (int) $values['grace_period_days'] < 0 || (int) $values['grace_period_days'] > 90) {
         $errors[] = 'Grace period must be between 0 and 90 days.';
     }
 
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please enter a valid admin notification email address.';
     }
 
-    if ($values['smtp_port'] !== '' && (!ctype_digit($values['smtp_port']) || (int) $values['smtp_port'] < 1 || (int) $values['smtp_port'] > 65535)) {
+    if ($values['smtp_port'] !== '' && (preg_match('/^[0-9]+$/', $values['smtp_port']) !== 1 || (int) $values['smtp_port'] < 1 || (int) $values['smtp_port'] > 65535)) {
         $errors[] = 'SMTP port must be a number between 1 and 65535.';
     }
 

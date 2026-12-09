@@ -561,4 +561,21 @@ body.drawer-open { overflow: hidden; }
 
     /* Safety net: nothing may cause a sideways scroll on a phone. */
     html, body { overflow-x: clip; }
+
+    /* Admin topbar: it wrapped to two rows on phones (112px tall), the
+       brand broke mid-name and the logo ring touched "Jhang". One row:
+       compact menu button, smaller logo and brand, no wrapping, and the
+       "signed in as" name hidden (the Logout button stays). */
+    .admin-topbar .container-fluid { flex-wrap: nowrap; gap: .5rem; }
+    .admin-topbar .btn { min-width: 48px; min-height: 48px; padding: .5rem .6rem; }
+    .admin-topbar .logo-circle-sm { width: 34px; height: 34px; }
+    .admin-topbar .brand-text { font-size: 1rem; white-space: nowrap; }
+    .admin-topbar .brand-text .brand-gold { display: none; }
+    .admin-topbar .admin-user { display: none; }
+
+    /* Admin small buttons were 40px on phones: the <=991px
+       .admin-content .btn-sm rule beats the generic 44px rule on
+       specificity, so restate it here. Checkboxes get a bigger tap area. */
+    .admin-content .btn-sm { min-height: 44px; }
+    .admin-content .form-check-input { width: 20px; height: 20px; }
 }

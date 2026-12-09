@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please choose a valid category.';
     }
 
-    if ($values['discount_percent'] !== '' && (!ctype_digit($values['discount_percent']) || (int) $values['discount_percent'] < 0 || (int) $values['discount_percent'] > 100)) {
+    if ($values['discount_percent'] !== '' && (preg_match('/^[0-9]+$/', $values['discount_percent']) !== 1 || (int) $values['discount_percent'] < 0 || (int) $values['discount_percent'] > 100)) {
         $errors[] = 'Discount percent must be a whole number between 0 and 100.';
     }
 
